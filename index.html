@@ -4,786 +4,974 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little New Year Surprise ❤️</title>
+<title>For Madam Jii ❤️ | 2027</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --pink:#ff9bc4;
+  --hot:#ff4e91;
+  --dark:#100812;
+  --wine:#38152b;
+}
 
 body{
-  font-family:"Trebuchet MS",sans-serif;
-  background:radial-gradient(circle at top,#32153f,#130d22 55%,#070610);
+  font-family:Georgia,serif;
+  background:radial-gradient(circle at top,#48172f,#160b17 55%,#08060b);
   color:white;
   min-height:100vh;
   overflow-x:hidden;
 }
 
-button{font-family:inherit;cursor:pointer}
-
-#stars{
+#particles{
   position:fixed;
   inset:0;
   pointer-events:none;
+  overflow:hidden;
   z-index:0;
+}
+
+.spark{
+  position:absolute;
+  color:#ffafd0;
+  animation:floatUp linear infinite;
+  opacity:.7;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(105vh) rotate(0);opacity:0}
+  20%{opacity:.7}
+  to{transform:translateY(-10vh) rotate(300deg);opacity:0}
 }
 
 .page{
   display:none;
   min-height:100vh;
-  padding:35px 18px;
-  align-items:center;
-  justify-content:center;
+  padding:30px 18px 110px;
   position:relative;
   z-index:1;
+  max-width:800px;
+  margin:auto;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  animation:pageIn .7s ease;
 }
 
 .page.active{
   display:flex;
-  animation:appear .8s ease;
 }
 
-@keyframes appear{
+@keyframes pageIn{
   from{opacity:0;transform:translateY(20px)}
   to{opacity:1;transform:translateY(0)}
 }
 
-.content{
-  width:100%;
-  max-width:650px;
-  text-align:center;
-}
-
-h1{
-  font-size:clamp(2.2rem,8vw,3.8rem);
-  color:#ffb6ec;
-  text-shadow:0 0 20px #ff42c8;
+.kicker{
+  color:#eeb0c9;
+  font:10px Arial,sans-serif;
+  letter-spacing:4px;
+  text-transform:uppercase;
   margin-bottom:20px;
 }
 
-h2{color:#ffb6ec;margin-bottom:18px}
+h1{
+  font-size:clamp(42px,10vw,75px);
+  font-weight:400;
+  line-height:1.1;
+  text-shadow:0 0 25px #ff5b9c77;
+}
 
-p{
-  color:#f4e8f7;
-  font-size:17px;
-  line-height:1.9;
+h1 span{
+  color:var(--pink);
+  font-style:italic;
+}
+
+h2{
+  font-size:clamp(29px,7vw,43px);
+  font-weight:400;
+  margin-bottom:20px;
+}
+
+h3{
+  font-weight:400;
+}
+
+.description{
+  font:14px/1.9 Arial,sans-serif;
+  color:#f1d4e0;
+  max-width:530px;
+  margin:20px auto;
 }
 
 .card{
-  background:rgba(39,22,53,.88);
-  border:1px solid rgba(255,157,230,.25);
-  padding:27px 22px;
-  border-radius:22px;
-  box-shadow:0 0 25px rgba(255,64,190,.12);
-  margin:20px 0;
+  background:linear-gradient(145deg,#fff4f8,#efdce5);
+  color:#55223b;
+  border-radius:20px;
+  padding:25px;
+  width:100%;
+  max-width:620px;
+  box-shadow:0 15px 50px #0007;
+  border:1px solid #ffd3e4;
 }
 
-.btn{
-  background:linear-gradient(135deg,#ff55bb,#a64dff);
-  color:white;
-  border:none;
-  padding:14px 26px;
+.button{
+  border:1px solid #ffacd0;
+  padding:13px 25px;
   border-radius:30px;
-  font-size:16px;
-  font-weight:bold;
-  margin:12px 5px;
-  box-shadow:0 0 18px #e64bbd66;
+  background:linear-gradient(135deg,#943858,#ed669a);
+  color:white;
+  font-size:13px;
+  margin:8px;
+  cursor:pointer;
   transition:.3s;
+  box-shadow:0 0 20px #ff4d9133;
 }
 
-.btn:hover{
-  transform:scale(1.07);
-  box-shadow:0 0 25px #ff55bb;
+.button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 25px #ff4d9188;
 }
 
-.secondary{
-  background:#382344;
-  border:1px solid #e89bdd;
+.button.secondary{
+  background:transparent;
+  border:1px solid #ed9bbd;
+  color:#fff;
 }
 
-.small{font-size:13px;color:#cbb6d9}
-
-.glow{animation:glow 2s infinite alternate}
-
-@keyframes glow{
-  from{text-shadow:0 0 10px #ff42c8}
-  to{text-shadow:0 0 30px #ff8de0,0 0 45px #a64dff}
+.navigation{
+  position:fixed;
+  z-index:10;
+  bottom:0;
+  left:0;
+  width:100%;
+  padding:13px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  background:#110912eF;
+  backdrop-filter:blur(15px);
+  border-top:1px solid #ff9bc433;
 }
 
-.emoji{
-  font-size:65px;
-  margin:20px;
-  animation:float 3s infinite ease-in-out;
+.navigation button{
+  border:1px solid #f69cbd;
+  border-radius:30px;
+  background:#5d2341;
+  color:white;
+  padding:11px 23px;
 }
 
-@keyframes float{
-  0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-14px)}
+#pageNumber{
+  font:11px Arial,sans-serif;
+  color:#e8b0c7;
+  letter-spacing:2px;
 }
 
-.gallery{
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  width:100%;
+  max-width:520px;
+  margin:30px auto;
+}
+
+.time-box{
+  padding:18px 5px;
+  background:#ffffff12;
+  border:1px solid #ff9fc655;
+  border-radius:14px;
+  box-shadow:0 0 20px #ff579522;
+}
+
+.time-box strong{
+  display:block;
+  color:#ffafd0;
+  font-size:clamp(23px,6vw,36px);
+  font-weight:400;
+}
+
+.time-box span{
+  display:block;
+  font:9px Arial,sans-serif;
+  letter-spacing:2px;
+  margin-top:8px;
+  color:#f0cada;
+}
+
+.photo-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:10px;
-  margin-top:20px;
+  width:100%;
 }
 
-.gallery img{
+.photo-grid img{
   width:100%;
   aspect-ratio:3/4;
   object-fit:cover;
-  border-radius:15px;
-  border:2px solid #e78ad8;
-  box-shadow:0 0 15px #e45cbd55;
+  border-radius:13px;
+  border:2px solid #ffb4d0;
+  background:#d8b5c5;
 }
 
 .caption{
-  font-size:13px;
-  margin-top:8px;
-  color:#ffb8e8;
+  font:11px Arial,sans-serif;
+  color:#f4c6d8;
+  margin-top:10px;
 }
 
-.photo{min-width:0}
-
-#giftResult{
-  display:none;
-  animation:appear .7s ease;
+.message{
+  font:16px/2 Georgia,serif;
+  white-space:pre-line;
 }
 
-#musicBtn{
-  position:fixed;
-  top:15px;
-  right:15px;
-  z-index:10;
-  background:#49254f;
-  color:white;
-  border:1px solid #ff9be2;
+.signature{
+  color:#ad4970;
+  font-style:italic;
+  margin-top:20px;
+}
+
+.music-box{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  text-align:left;
+}
+
+.record{
+  height:95px;
+  width:95px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#171017 0 4px,#49303e 5px 6px);
+  display:grid;
+  place-items:center;
+}
+
+.record:after{
+  content:"♥";
+  background:#e75c95;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+}
+
+.record.playing{
+  animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+.note-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  width:100%;
+  max-width:620px;
+}
+
+.note-card{
+  padding:20px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#fff4f8,#efdce5);
+  color:#55223b;
+  text-align:left;
+  min-height:140px;
+}
+
+.note-card div{
+  font-size:25px;
+}
+
+.note-card h3{
+  margin:10px 0;
+}
+
+.note-card p{
+  font:12px/1.7 Arial,sans-serif;
+}
+
+.answer button{
+  padding:12px 24px;
   border-radius:25px;
-  padding:10px 14px;
+  border:1px solid #f6a1c3;
+  background:#fff0f6;
+  color:#692b49;
+  margin:8px;
 }
 
-#nav{margin-top:25px}
-
-.heart{
-  position:fixed;
-  bottom:-30px;
-  font-size:20px;
-  pointer-events:none;
-  animation:rise 6s linear forwards;
-  z-index:0;
+#answerText{
+  color:#ffd0e2;
+  font:13px/1.7 Arial,sans-serif;
+  margin-top:20px;
+  min-height:30px;
 }
 
-@keyframes rise{
-  to{
-    transform:translateY(-110vh) rotate(360deg);
-    opacity:0;
-  }
+.gift{
+  font-size:90px;
+  cursor:pointer;
+  display:inline-block;
+  animation:bounce 2s infinite;
 }
 
-#fireworks{
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
+@keyframes bounce{
+  50%{transform:translateY(-12px)}
 }
 
-#finalMessage{
-  color:#ffb2eb;
-  font-size:28px;
-  font-weight:bold;
-  text-shadow:0 0 15px #ff37c5;
-  animation:glow 1.5s infinite alternate;
+.final-card{
+  padding:40px 20px;
+  border:1px solid #ff94bf;
+  border-radius:22px;
+  background:radial-gradient(circle,#641d42,#180b19 75%);
+  box-shadow:0 0 40px #ff579944;
+  animation:glow 3s infinite alternate;
 }
 
-@media(max-width:450px){
-  .gallery{gap:6px}
-  .card{padding:22px 15px}
-  p{font-size:16px}
+@keyframes glow{
+  from{box-shadow:0 0 15px #ff579933}
+  to{box-shadow:0 0 55px #ff579988}
+}
+
+.final-card h1{
+  color:#ffafd0;
+}
+
+.small{
+  font:11px Arial,sans-serif;
+  color:#f3c6d9;
+  margin-top:18px;
+}
+
+@media(max-width:480px){
+  .card{padding:19px}
+  .countdown{gap:6px}
+  .time-box{padding:14px 3px}
+  .music-box{gap:12px}
+  .record{width:72px;height:72px}
+  .note-grid{gap:8px}
+  .note-card{padding:14px}
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="stars"></canvas>
-<canvas id="fireworks"></canvas>
+<div id="particles"></div>
 
-<button id="musicBtn" onclick="toggleMusic()">♫ Play Music</button>
-
-<audio id="music" loop preload="auto">
-  <source src="newyear.mp3.mpeg" type="audio/mpeg">
-</audio>
-
-<!-- PAGE 1: OPENING -->
+<!-- PAGE 1: COUNTDOWN -->
 
 <section class="page active" id="page1">
-<div class="content">
 
-  <div class="emoji">🎆</div>
+  <div class="kicker">A special surprise awaits · 2027</div>
 
-  <p>Something unexpected for you...</p>
+  <h1>
+    Heyyy<br>
+    <span>Madam Jiii!</span> 💗
+  </h1>
 
-  <h1 class="glow">HELLO 2027!</h1>
-
-  <div class="card">
-    <h2>Oyyyy Madam Jiiii!! 😭❤️</h2>
-
-    <p>
-      So finally, another year has arrived!
-      <br><br>
-      Aur before you start thinking ki phir se
-      koi boring New Year wish aaya hai...
-      WAITTT! 😂
-      <br><br>
-      Iss baar thoda effort lagaya hai maine.
-      Website banayi hai, toh appreciation toh
-      banta hai madam ji. 😌
-      <br><br>
-      Bas ek request hai...
-      poora dekhna, beech mein bhaag mat jaana. 😤💗
-    </p>
-  </div>
-
-  <h2 id="countdown">Loading countdown...</h2>
-
-  <button class="btn" onclick="startMusic();nextPage()">
-    Okay, Let's See! ✨
-  </button>
-
-</div>
-</section>
-
-<!-- PAGE 2: MESSAGE -->
-
-<section class="page" id="page2">
-<div class="content">
-
-  <div class="emoji">💌</div>
-
-  <h1>A Small Conversation</h1>
-
-  <div class="card">
-    <p>
-      Okay, so let's be a little serious for a moment.
-      <br><br>
-      It's actually funny how some random
-      conversations can become something
-      you look forward to.
-      <br><br>
-      Kabhi tumhari random baatein,
-      kabhi unexpected replies,
-      aur kabhi tumhara woh attitude... 😂
-      <br><br>
-      I don't know what 2027 has planned,
-      but I hope we get more random conversations,
-      more silly moments and more reasons to laugh.
-      <br><br>
-      Aur haan, meri bakwaas tolerate karne ke liye
-      advance mein thank you. 😭❤️
-    </p>
-  </div>
-
-  <p class="small">
-    Written by the person who probably irritates you sometimes. 😂
+  <p class="description">
+    Ek minute madam...
+    2027 start hone wala hai,
+    aur tumhare liye kuch special hai. 😭
+    <br><br>
+    Waise itna special treatment roz nahi milega.
   </p>
 
-  <div id="nav">
-    <button class="btn secondary" onclick="prevPage()">Back</button>
-    <button class="btn" onclick="nextPage()">Next ❤️</button>
+  <div class="kicker">Countdown to our new beginning</div>
+
+  <div class="countdown">
+
+    <div class="time-box">
+      <strong id="days">00</strong>
+      <span>DAYS</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">00</strong>
+      <span>SECONDS</span>
+    </div>
+
   </div>
 
-</div>
+  <p class="description" id="countdownText">
+    Waiting for 2027... ✨
+  </p>
+
+  <button class="button" onclick="nextPage()">
+    Open Your Surprise ❤️
+  </button>
+
+  <div class="small">MADE WITH EXTRA EFFORT FOR MADAM JII</div>
+
 </section>
 
-<!-- PAGE 3: APPRECIATION -->
+
+<!-- PAGE 2: NEW YEAR WISH -->
+
+<section class="page" id="page2">
+
+  <div class="kicker">01 · A fresh beginning</div>
+
+  <h2>Happyyy New Yearrr! 🥂</h2>
+
+  <div class="card message">
+
+Madam Jiiii! 😭❤️
+
+Finally 2027 aa hi gaya!
+
+Naya saal, naye memories, naye experiences...
+but tumhara attitude aur meri teasing toh same hi rehne wali hai. 😂
+
+I genuinely hope iss saal tumhari saari wishes puri ho, tum bohot successful ho, aur tumhare face pe hamesha smile rahe.
+
+Aur haan, iss saal bhi apna khayal rakhna.
+Zyada overthinking mat karna, samjhi madam?
+
+    <div class="signature">
+      Someone who enjoys annoying you a little too much ❤️
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 3: PHOTOS -->
 
 <section class="page" id="page3">
-<div class="content">
 
-  <div class="emoji">🌷</div>
+  <div class="kicker">02 · Photo memories</div>
 
-  <h1>The Madam Jii Collection</h1>
+  <h2>Madam Jii's Gallery 📸</h2>
+
+  <p class="description">
+    Okay, ab thodi tareef ho jaaye.
+    Waise bhi tumhe compliments sunna pasand hai... maybe. 🙄
+  </p>
 
   <div class="card">
 
-    <h2>A Few Observations 😂</h2>
+    <div class="photo-grid">
 
-    <p>
-      1. Confidence — alag hi level. 😌
-      <br>
-      2. Reply dene ka style — unpredictable.
-      <br>
-      3. Attitude — unlimited supply.
-      <br>
-      4. Smile — no explanation needed.
-      <br>
-      5. Personality — one of a kind. 💗
-    </p>
+      <div>
+        <img src="photo1.jpg" alt="Photo 1">
+        <div class="caption">Madam being pretty again 💗</div>
+      </div>
 
-    <br>
+      <div>
+        <img src="photo2.jpg" alt="Photo 2">
+        <div class="caption">Itna cute hona zaroori tha? 😭</div>
+      </div>
 
-    <p>
-      Waise itni saari qualities ek hi insaan mein
-      kaise aa gayi?
-      <br><br>
-      Jokes apart, I hope you never underestimate
-      the wonderful person you are.
-    </p>
+      <div>
+        <img src="photo3.jpg" alt="Photo 3">
+        <div class="caption">My favourite one ✨</div>
+      </div>
 
-  </div>
-
-  <div class="gallery">
-
-    <div class="photo">
-      <img src="photo1.jpg..jpeg" alt="Madam Ji photo 1">
-      <div class="caption">Main character energy ✨</div>
-    </div>
-
-    <div class="photo">
-      <img src="photo2.jpg..jpeg" alt="Madam Ji photo 2">
-      <div class="caption">Okay, this one's special 💗</div>
-    </div>
-
-    <div class="photo">
-      <img src="photo3.jpg..jpeg" alt="Madam Ji photo 3">
-      <div class="caption">No caption needed 😭</div>
     </div>
 
   </div>
 
-  <div id="nav">
-    <button class="btn secondary" onclick="prevPage()">Back</button>
-    <button class="btn" onclick="nextPage()">Next ✨</button>
-  </div>
+  <p class="description">
+    Disclaimer: Compliments limited edition hain.
+    Zyada bhaav mat khana. 😂
+  </p>
 
-</div>
 </section>
 
-<!-- PAGE 4: MYSTERY GIFTS -->
+
+<!-- PAGE 4: MUSIC -->
 
 <section class="page" id="page4">
-<div class="content">
 
-  <div class="emoji">🎁</div>
+  <div class="kicker">03 · A little music</div>
 
-  <h1>Madam Ji's Lucky Draw</h1>
+  <h2>One Song For You 🎧</h2>
 
-  <div class="card">
+  <div class="card music-box">
 
-    <p>
-      Ab dekhte hain aaj aapki kismat kitni achhi hai. 😂
-      <br><br>
-      Teen gifts hain, but choose carefully...
-      <br><br>
-      Koi cheating nahi.
-      Ek baar choose kiya toh surprise dekhna hi padega. 😌
-    </p>
+    <div class="record" id="record"></div>
 
-    <button class="btn" onclick="openGift(1)">🎀 Gift 1</button>
+    <div>
+      <h3>Our Little Soundtrack ❤️</h3>
 
-    <button class="btn" onclick="openGift(2)">💝 Gift 2</button>
+      <p style="font:12px/1.7 Arial;color:#80536a;margin:10px 0">
+        A little music to make this moment special.
+      </p>
 
-    <button class="btn" onclick="openGift(3)">✨ Gift 3</button>
-
-    <div id="giftResult">
-
-      <div class="emoji">💗</div>
-
-      <h2 id="giftTitle">Your Surprise!</h2>
-
-      <p id="giftText"></p>
-
-      <button class="btn secondary" onclick="resetGift()">
-        Choose Again
+      <button class="button" onclick="toggleMusic()" id="musicBtn">
+        ▶ Play Music
       </button>
 
     </div>
 
   </div>
 
-  <div id="nav">
-    <button class="btn secondary" onclick="prevPage()">Back</button>
-    <button class="btn" onclick="nextPage()">Next ❤️</button>
-  </div>
+  <p class="description">
+    Song achha hona chahiye, warna madam ji rating kam de dengi. 😭
+  </p>
 
-</div>
+  <audio id="song" src="song.mp3" loop></audio>
+
 </section>
 
-<!-- PAGE 5: FINAL MESSAGE -->
+
+<!-- PAGE 5: CUTE MESSAGES -->
 
 <section class="page" id="page5">
-<div class="content">
 
-  <div class="emoji">🥹</div>
+  <div class="kicker">04 · Some little reminders</div>
 
-  <h1>Before You Leave...</h1>
+  <h2>Things About You 💌</h2>
+
+  <div class="note-grid">
+
+    <div class="note-card">
+      <div>🌷</div>
+      <h3>Your Smile</h3>
+      <p>
+        Tumhari smile genuinely achhi lagti hai.
+        Toh please smile karte rehna.
+      </p>
+    </div>
+
+    <div class="note-card">
+      <div>🙄</div>
+      <h3>Your Attitude</h3>
+      <p>
+        Iske baare mein toh kya hi bolun...
+        Madam ji ka attitude alag level hai.
+      </p>
+    </div>
+
+    <div class="note-card">
+      <div>✨</div>
+      <h3>Your Personality</h3>
+      <p>
+        Tumhari random baatein aur funny nature
+        kaafi special hain.
+      </p>
+    </div>
+
+    <div class="note-card">
+      <div>💗</div>
+      <h3>Just You</h3>
+      <p>
+        Don't change yourself just to impress anyone.
+        Keep being you.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 6: LETTER -->
+
+<section class="page" id="page6">
+
+  <div class="kicker">05 · From my side</div>
+
+  <h2>A Little Letter 💌</h2>
+
+  <div class="card message">
+
+Jokes apart, ek baat bolni thi...
+
+I'm genuinely glad ki tum meri life mein ho.
+
+Tumse baat karna, tumhari random stories sunna, tumhe tease karna aur tumhari chhoti-chhoti baatein yaad rakhna... these things make my ordinary days a little better.
+
+I don't know what this new year has planned, but I really hope it brings you everything good.
+
+Tum apne dreams achieve karo, khush raho, aur kabhi apni worth doubt mat karna.
+
+Aur haan...
+
+Mujhe irritate karne ka right sirf tumhare paas nahi hai. Main bhi karunga. 😭😂
+
+    <div class="signature">
+      Happy New Year, Madam Jii ❤️
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 7: QUESTIONS -->
+
+<section class="page" id="page7">
+
+  <div class="kicker">06 · Important questions</div>
+
+  <h2>Madam Jii, Answer Honestly! 😤</h2>
 
   <div class="card">
 
-    <h2>A New Chapter Begins ✨</h2>
+    <h3>Did this website make you smile? 👀</h3>
 
-    <p>
-      Well, Madam Jiii...
-      You've officially reached the end
-      of my little creation. 😂
-      <br><br>
-      I don't know how your 2027 will turn out,
-      but I genuinely hope it becomes a year
-      full of exciting opportunities,
-      unexpected happiness and beautiful memories.
-      <br><br>
-      I hope you achieve the things you've been
-      wishing for, laugh a little louder and enjoy
-      all the little moments.
-      <br><br>
-      And one last thing...
-      <br><br>
-      Thank you for being one of the interesting
-      people I've got to know.
-      <br><br>
-      Here's to another year of random conversations
-      and unforgettable little moments. ❤️
+    <div class="answer">
+
+      <button onclick="answer('Yesss! Mission successful. Ab ek smile aur bhejo. 😌💗')">
+        Yesss 💗
+      </button>
+
+      <button onclick="answer('Jhooth bol rahi ho madam, mujhe pata hai smile aayi thi. 😭')">
+        Nahi 🙄
+      </button>
+
+    </div>
+
+    <div id="answerText"></div>
+
+    <hr style="border:0;border-top:1px solid #e9c4d4;margin:22px 0">
+
+    <h3>What's your plan for 2027?</h3>
+
+    <div class="answer">
+
+      <button onclick="answer('Success and happiness! That is the plan. ✨')">
+        Success ✨
+      </button>
+
+      <button onclick="answer('More happiness and memories! Bilkul sahi. 💗')">
+        Happiness 💗
+      </button>
+
+      <button onclick="answer('Madam ji ki toh alag hi planning chal rahi hai. 😂')">
+        Full Masti 😂
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PAGE 8: SECRET GIFT -->
+
+<section class="page" id="page8">
+
+  <div class="kicker">07 · A little surprise</div>
+
+  <h2>Your Secret Gift 🎁</h2>
+
+  <div class="card">
+
+    <p style="font:14px Arial;line-height:1.8">
+      Madam ji, tumhare liye ek chhota sa gift hai.
+      <br>
+      Open karo, jaldi! 😭
     </p>
 
-    <br>
+    <div class="gift" id="gift" onclick="openGift()">
+      🎁
+    </div>
 
-    <div id="finalMessage">You're One of a Kind ❤️</div>
+    <h3 id="giftTitle">Tap to open your gift!</h3>
 
-    <br>
-
-    <h2 class="glow">HAPPY NEW YEAR 2027! 🎆</h2>
-
-    <p class="small">
-      A little corner of the internet made just for you.
+    <p id="giftText" style="font:13px/1.8 Arial;margin-top:15px">
+      Something special is waiting...
     </p>
 
   </div>
 
-  <button class="btn secondary" onclick="prevPage()">Back</button>
+</section>
 
-  <button class="btn" onclick="celebrate()">
-    One More Celebration! 🎆
+
+<!-- PAGE 9: FINAL -->
+
+<section class="page" id="page9">
+
+  <div class="final-card">
+
+    <div class="kicker">A little wish for your 2027</div>
+
+    <h1>
+      Happy New Year<br>
+      <span>Madam Jii!</span> ❤️
+    </h1>
+
+    <p class="description">
+
+      May this year bring you endless happiness,
+      beautiful memories, success and peaceful days.
+
+      <br><br>
+
+      Hamesha haste rehna,
+      apne dreams achieve karna,
+      aur apna khayal rakhna.
+
+      <br><br>
+
+      Aur haan, iss saal thoda kam attitude
+      aur thoda zyada bhaav mujhe dena. 😭
+
+      <br><br>
+
+      <b>Stay happy. Stay amazing. 💗</b>
+
+    </p>
+
+    <h2 style="color:#ffafd0;margin-top:25px">
+      U R Special ✨
+    </h2>
+
+    <p class="small">
+      MADE WITH LOVE AND A LITTLE BIT OF PAGALPAN.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- NAVIGATION -->
+
+<div class="navigation">
+
+  <button onclick="previousPage()" id="backBtn">
+    ← Back
+  </button>
+
+  <span id="pageNumber">1 / 9</span>
+
+  <button onclick="nextPage()" id="nextBtn">
+    Next →
   </button>
 
 </div>
-</section>
+
 
 <script>
 
+// PAGE NAVIGATION
+
 let currentPage = 1;
-const totalPages = 5;
+const totalPages = 9;
 
-function showPage(n){
+function showPage(number){
 
-  document.querySelectorAll(".page").forEach(p=>{
-    p.classList.remove("active");
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
   });
 
-  currentPage = n;
+  document.getElementById('page'+number).classList.add('active');
 
-  document.getElementById("page"+n).classList.add("active");
+  currentPage = number;
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById('pageNumber').textContent =
+    currentPage + ' / ' + totalPages;
 
-  if(n===5) celebrate();
+  document.getElementById('backBtn').style.visibility =
+    currentPage === 1 ? 'hidden' : 'visible';
+
+  document.getElementById('nextBtn').textContent =
+    currentPage === totalPages ? 'Start Again ↺' : 'Next →';
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function nextPage(){
-  if(currentPage<totalPages){
+
+  if(currentPage < totalPages){
     showPage(currentPage+1);
+  }else{
+    showPage(1);
   }
+
 }
 
-function prevPage(){
-  if(currentPage>1){
+function previousPage(){
+
+  if(currentPage > 1){
     showPage(currentPage-1);
   }
-}
-
-// MUSIC
-
-const music = document.getElementById("music");
-const musicBtn = document.getElementById("musicBtn");
-
-let musicPlaying = false;
-
-function startMusic(){
-
-  music.play().then(()=>{
-    musicPlaying=true;
-    musicBtn.textContent="♫ Music On";
-  }).catch(()=>{
-    musicBtn.textContent="♫ Tap to Play";
-  });
 
 }
 
-function toggleMusic(){
 
-  if(musicPlaying){
-
-    music.pause();
-    musicPlaying=false;
-    musicBtn.textContent="♫ Play Music";
-
-  }else{
-
-    startMusic();
-
-  }
-
-}
-
-// MYSTERY GIFTS
-
-function openGift(n){
-
-  const gifts = {
-
-    1:[
-      "A Little Reminder 💗",
-      "Kabhi kabhi apni achievements ko celebrate karna mat bhoolna. You're doing better than you think!"
-    ],
-
-    2:[
-      "Your 2027 Wish 🌷",
-      "May this year surprise you in the best possible ways. I hope you get closer to every little dream you have."
-    ],
-
-    3:[
-      "One Honest Thing 💌",
-      "You might not realise it, but your presence can make an ordinary day a little more interesting. Never lose that uniqueness."
-    ]
-
-  };
-
-  document.getElementById("giftTitle").textContent=gifts[n][0];
-
-  document.getElementById("giftText").textContent=gifts[n][1];
-
-  document.getElementById("giftResult").style.display="block";
-
-}
-
-function resetGift(){
-
-  document.getElementById("giftResult").style.display="none";
-
-}
-
-// COUNTDOWN
+// NEW YEAR COUNTDOWN - INDIA TIME
 
 function updateCountdown(){
 
-  const target=new Date("January 1, 2027 00:00:00").getTime();
+  // 1 January 2027, midnight in India (UTC+5:30)
+  const target = new Date('2027-01-01T00:00:00+05:30').getTime();
 
-  const now=Date.now();
+  const now = Date.now();
 
-  const diff=target-now;
+  const distance = target-now;
 
-  const el=document.getElementById("countdown");
+  if(distance <= 0){
 
-  if(diff<=0){
+    document.getElementById('days').textContent='00';
+    document.getElementById('hours').textContent='00';
+    document.getElementById('minutes').textContent='00';
+    document.getElementById('seconds').textContent='00';
 
-    el.textContent="Welcome 2027! 🎆";
+    document.getElementById('countdownText').textContent =
+      'HAPPYYYY NEW YEAR 2027 MADAM JIII! 🎉❤️';
+
     return;
-
   }
 
-  const days=Math.floor(diff/86400000);
+  const days = Math.floor(distance/(1000*60*60*24));
 
-  const hours=Math.floor((diff%86400000)/3600000);
+  const hours = Math.floor(
+    (distance%(1000*60*60*24))/(1000*60*60)
+  );
 
-  const minutes=Math.floor((diff%3600000)/60000);
+  const minutes = Math.floor(
+    (distance%(1000*60*60))/(1000*60)
+  );
 
-  const seconds=Math.floor((diff%60000)/1000);
+  const seconds = Math.floor(
+    (distance%(1000*60))/1000
+  );
 
-  el.textContent=days+"d "+hours+"h "+minutes+"m "+seconds+"s";
+  document.getElementById('days').textContent =
+    String(days).padStart(2,'0');
+
+  document.getElementById('hours').textContent =
+    String(hours).padStart(2,'0');
+
+  document.getElementById('minutes').textContent =
+    String(minutes).padStart(2,'0');
+
+  document.getElementById('seconds').textContent =
+    String(seconds).padStart(2,'0');
 
 }
 
 updateCountdown();
-
 setInterval(updateCountdown,1000);
 
-// FLOATING HEARTS
 
-function createHeart(){
+// MUSIC PLAYER
 
-  const heart=document.createElement("div");
+const audio = document.getElementById('song');
 
-  heart.className="heart";
+function toggleMusic(){
 
-  heart.textContent=["💗","💕","✨","💖","🌸"][
-    Math.floor(Math.random()*5)
-  ];
+  const btn = document.getElementById('musicBtn');
 
-  heart.style.left=Math.random()*100+"vw";
+  const record = document.getElementById('record');
 
-  heart.style.animationDuration=(4+Math.random()*4)+"s";
+  if(audio.paused){
 
-  document.body.appendChild(heart);
+    audio.play().then(()=>{
 
-  setTimeout(()=>heart.remove(),8000);
+      btn.textContent='Ⅱ Pause Music';
 
-}
+      record.classList.add('playing');
 
-setInterval(createHeart,700);
+    }).catch(()=>{
 
-// STARS
-
-const stars=document.getElementById("stars");
-
-const sctx=stars.getContext("2d");
-
-function resizeStars(){
-
-  stars.width=window.innerWidth;
-
-  stars.height=window.innerHeight;
-
-}
-
-resizeStars();
-
-window.addEventListener("resize",resizeStars);
-
-const starList=Array.from({length:100},()=>({
-
-  x:Math.random()*window.innerWidth,
-
-  y:Math.random()*window.innerHeight,
-
-  r:Math.random()*1.8,
-
-  a:Math.random()
-
-}));
-
-function drawStars(){
-
-  sctx.clearRect(0,0,stars.width,stars.height);
-
-  starList.forEach(s=>{
-
-    sctx.beginPath();
-
-    sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-
-    sctx.fillStyle="rgba(255,220,255,"+s.a+")";
-
-    sctx.fill();
-
-    s.a+=(Math.random()-.5)*.04;
-
-    s.a=Math.max(.2,Math.min(1,s.a));
-
-  });
-
-  requestAnimationFrame(drawStars);
-
-}
-
-drawStars();
-
-// FIREWORKS
-
-const canvas=document.getElementById("fireworks");
-
-const ctx=canvas.getContext("2d");
-
-function resizeFireworks(){
-
-  canvas.width=window.innerWidth;
-
-  canvas.height=window.innerHeight;
-
-}
-
-resizeFireworks();
-
-window.addEventListener("resize",resizeFireworks);
-
-let particles=[];
-
-function burst(x,y){
-
-  for(let i=0;i<65;i++){
-
-    const angle=Math.random()*Math.PI*2;
-
-    const speed=Math.random()*4+1;
-
-    particles.push({
-
-      x,y,
-
-      vx:Math.cos(angle)*speed,
-
-      vy:Math.sin(angle)*speed,
-
-      life:1,
-
-      color:["#ff8cda","#ffe28c","#bd8cff","#ffffff"][
-        Math.floor(Math.random()*4)
-      ]
+      btn.textContent='Add song.mp3 first';
 
     });
 
-  }
+  }else{
 
-}
+    audio.pause();
 
-function animateFireworks(){
+    btn.textContent='▶ Play Music';
 
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-
-  particles.forEach(p=>{
-
-    p.x+=p.vx;
-
-    p.y+=p.vy;
-
-    p.vy+=.035;
-
-    p.life-=.012;
-
-    ctx.globalAlpha=Math.max(0,p.life);
-
-    ctx.fillStyle=p.color;
-
-    ctx.beginPath();
-
-    ctx.arc(p.x,p.y,3,0,Math.PI*2);
-
-    ctx.fill();
-
-  });
-
-  ctx.globalAlpha=1;
-
-  particles=particles.filter(p=>p.life>0);
-
-  requestAnimationFrame(animateFireworks);
-
-}
-
-animateFireworks();
-
-function celebrate(){
-
-  for(let i=0;i<5;i++){
-
-    setTimeout(()=>{
-
-      burst(
-        Math.random()*canvas.width,
-        Math.random()*canvas.height*.6
-      );
-
-    },i*350);
+    record.classList.remove('playing');
 
   }
 
 }
+
+
+// QUESTION ANSWERS
+
+function answer(message){
+
+  document.getElementById('answerText').textContent=message;
+
+}
+
+
+// SECRET GIFT
+
+let giftOpened=false;
+
+function openGift(){
+
+  if(giftOpened)return;
+
+  giftOpened=true;
+
+  document.getElementById('gift').textContent='💝';
+
+  document.getElementById('giftTitle').textContent=
+    'Your 2027 Surprise! ❤️';
+
+  document.getElementById('giftText').textContent=
+    'A year full of happiness, beautiful memories, success, smiles and someone who will keep teasing you. Haan haan, you know who. 😭💗';
+
+}
+
+
+// FLOATING HEARTS AND SPARKLES
+
+const particleBox=document.getElementById('particles');
+
+for(let i=0;i<35;i++){
+
+  const spark=document.createElement('span');
+
+  spark.className='spark';
+
+  spark.textContent=['♡','✦','♥','✧'][
+    Math.floor(Math.random()*4)
+  ];
+
+  spark.style.left=Math.random()*100+'%';
+
+  spark.style.fontSize=(10+Math.random()*14)+'px';
+
+  spark.style.animationDuration=(9+Math.random()*15)+'s';
+
+  spark.style.animationDelay=(-Math.random()*20)+'s';
+
+  particleBox.appendChild(spark);
+
+}
+
+
+// INITIAL PAGE
+
+showPage(1);
 
 </script>
 
